@@ -7,48 +7,37 @@ mod panes;
 mod render;
 
 use bevy::prelude::*;
-use bevy_ratatui::event::KeyMessage;
 use bevy_ratatui::{RatatuiContext, RatatuiPlugins};
-use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
-use ratatui::Frame;
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
-use ratatui::style::Style;
-use ratatui::widgets::{Block, Cell, Paragraph, Row, Table, TableState, TitlePosition};
+use chrono::{DateTime, Local};
+use ratatui::widgets::{Cell, Row};
 
-use crate::inputs::{focus, list, quit};
-use crate::panes::{Filter, List};
-use crate::render::{Focus, Render};
+use crate::inputs::{list, quit};
+use crate::panes::Panes;
+use crate::render::Render;
 
 fn main() -> Result {
     App::new()
         .add_plugins((MinimalPlugins, RatatuiPlugins::default()))
-        .init_resource::<Focus>()
-        .init_resource::<List>()
-        .init_resource::<Filter>()
+        .init_resource::<Panes>()
         .add_systems(Startup, setup)
         .add_systems(Update, draw_main)
-        .add_systems(Update, (quit, focus, list))
+        .add_systems(Update, (quit, list))
         .run();
     Ok(())
 }
 
-fn draw_main(
-    mut context: ResMut<RatatuiContext>,
-    list: ResMut<List>,
-    focus: ResMut<Focus>,
-    filter: ResMut<Filter>,
-) -> Result {
+fn draw_main(mut context: ResMut<RatatuiContext>, panes: ResMut<Panes>) -> Result {
     context.draw(|frame| {
-        Render { frame, focus, list, filter }.render();
+        Render { frame, panes }.render();
     })?;
 
     Ok(())
 }
 
-fn setup(mut list: ResMut<List>, mut filter: ResMut<Filter>, focus: Res<Focus>) {
-    list.emails.push(Email::default().set_sub("Hello"));
-    list.emails.push(Email::default().set_sub("World"));
-    list.table.select_first();
+fn setup(mut panes: ResMut<Panes>) {
+    panes.list.emails.push(Email::default().set_sub("Hello"));
+    panes.list.emails.push(Email::default().set_sub("World"));
+    panes.list.table.select_first();
 }
 
 #[derive(Clone, Default)]
@@ -56,6 +45,7 @@ struct Email {
     subject: String,
     content: String,
     sender: String,
+    time: DateTime<Local>,
     recipients: Vec<String>,
     ccs: Vec<String>,
     folder: Option<String>,
@@ -71,6 +61,10 @@ impl Email {
 
 impl<'a> Into<Row<'a>> for Email {
     fn into(self) -> Row<'a> {
-        Row::new(vec![Cell::new(self.subject)])
+        Row::new(vec![
+            Cell::new(self.subject),
+            Cell::new(self.sender),
+            Cell::new(self.time.to_rfc2822()),
+        ])
     }
 }

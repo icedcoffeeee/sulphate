@@ -18,7 +18,7 @@ macro_rules! block {
     ($s:ident,$f:expr,$t:expr) => {{
         use ratatui::widgets::Block;
         let mut block = Block::bordered().title($t);
-        if $s.focus.as_ref() == &$f {
+        if $s.panes.focus == $f {
             block = block.style(Style::new().blue());
         }
         block

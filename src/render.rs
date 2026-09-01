@@ -1,27 +1,19 @@
 use bevy::prelude::*;
 use ratatui::Frame;
-use ratatui::layout::{Constraint, Direction, Layout, Rect};
-use ratatui::style::Style;
-use ratatui::widgets::{Cell, Paragraph, Row, Table, TableState};
+use ratatui::layout::{Constraint, Direction, Layout};
 
-use crate::panes::{Filter, List};
+use crate::panes::Panes;
 
 pub struct Render<'a, 'f> {
     pub frame: &'a mut Frame<'f>,
-    pub focus: ResMut<'a, Focus>,
-    pub list: ResMut<'a, List>,
-    pub filter: ResMut<'a, Filter>,
+    pub panes: ResMut<'a, Panes>,
 }
 
 impl<'a, 'f> Render<'a, 'f> {
     pub fn render(&mut self) {
-        let [left, content, draft] = Layout::new(
+        let [left, right] = Layout::new(
             Direction::Horizontal,
-            [
-                Constraint::Fill(1),
-                Constraint::Fill(1),
-                Constraint::Fill(0),
-            ],
+            [Constraint::Fill(1), Constraint::Fill(1)],
         )
         .areas(self.frame.area());
         let [list, filter] = Layout::new(
@@ -29,6 +21,11 @@ impl<'a, 'f> Render<'a, 'f> {
             [Constraint::Fill(1), Constraint::Percentage(30)],
         )
         .areas(left);
+        let [content, draft] = Layout::new(
+            Direction::Vertical,
+            [Constraint::Fill(1), Constraint::Fill(0)],
+        )
+        .areas(right);
 
         self.list(list);
         self.content(content);
