@@ -1,8 +1,8 @@
 use bevy::prelude::*;
+use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::style::Style;
 use ratatui::widgets::{Cell, Paragraph, Row, Table, TableState};
-use ratatui::Frame;
 
 use crate::panes::{Filter, List};
 

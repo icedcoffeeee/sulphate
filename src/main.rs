@@ -7,12 +7,13 @@ mod panes;
 mod render;
 
 use bevy::prelude::*;
-use bevy_ratatui::{event::KeyMessage, RatatuiContext, RatatuiPlugins};
+use bevy_ratatui::event::KeyMessage;
+use bevy_ratatui::{RatatuiContext, RatatuiPlugins};
 use crossterm::event::{KeyCode, KeyEvent, KeyEventKind};
+use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::style::Style;
 use ratatui::widgets::{Block, Cell, Paragraph, Row, Table, TableState, TitlePosition};
-use ratatui::Frame;
 
 use crate::inputs::{focus, list, quit};
 use crate::panes::{Filter, List};
@@ -38,13 +39,7 @@ fn draw_main(
     filter: ResMut<Filter>,
 ) -> Result {
     context.draw(|frame| {
-        Render {
-            frame,
-            focus,
-            list,
-            filter,
-        }
-        .render();
+        Render { frame, focus, list, filter }.render();
     })?;
 
     Ok(())

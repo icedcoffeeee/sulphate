@@ -1,11 +1,11 @@
 use bevy::prelude::*;
+use ratatui::Frame;
 use ratatui::layout::{Constraint, Direction, Layout, Rect};
 use ratatui::style::{Style, Stylize};
 use ratatui::widgets::{Cell, Paragraph, Row, Table, TableState};
-use ratatui::Frame;
 
-use crate::render::{Focus, Render};
 use crate::Email;
+use crate::render::{Focus, Render};
 
 impl<'a, 'f> Render<'a, 'f> {
     pub fn list(&mut self, area: Rect) {
