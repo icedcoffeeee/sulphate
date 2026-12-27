@@ -7,7 +7,7 @@ mod panes;
 mod render;
 
 use bevy::prelude::*;
-use bevy_ratatui::{RatatuiContext, RatatuiPlugins};
+use bevy_ratatui::{RatatuiContext, TerminalPlugins};
 use chrono::{DateTime, Local};
 use ratatui::widgets::{Cell, Row};
 
@@ -17,7 +17,7 @@ use crate::render::Render;
 
 fn main() -> Result {
     App::new()
-        .add_plugins((MinimalPlugins, RatatuiPlugins::default()))
+        .add_plugins((MinimalPlugins, TerminalPlugins))
         .init_resource::<Panes>()
         .add_systems(Startup, setup)
         .add_systems(Update, draw_main)
@@ -26,7 +26,7 @@ fn main() -> Result {
     Ok(())
 }
 
-fn draw_main(mut context: ResMut<RatatuiContext>, panes: ResMut<Panes>) -> Result {
+fn draw_main(mut context: RatatuiContext, panes: ResMut<Panes>) -> Result {
     context.draw(|frame| {
         Render { frame, panes }.render();
     })?;

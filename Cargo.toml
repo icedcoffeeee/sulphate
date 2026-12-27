@@ -4,8 +4,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-bevy = { version = "0.18.1", default-features = false, features = ["debug"] }
-bevy_ratatui = "0.11.1"
+bevy = { version = "0.20.1", default-features = false, features = ["debug"] }
+bevy_ratatui = "0.14"
 chrono = { version = "0.4.45", features = ["serde"] }
 crossterm = "0.29.0"
 ratatui = "0.30.2"
@@ -15,6 +15,7 @@ toml = "1.1.4"
 
 [profile.dev]
 opt-level = 1
+debug-assertions = false
 
 [profile.dev.package."*"]
 opt-level = 3
